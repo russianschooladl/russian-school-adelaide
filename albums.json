@@ -2,7 +2,7 @@
  {
   "page": "album.html?id=2026-testovaya-zagruzka-foto",
   "title": "Тестовая загрузка фото",
-  "img": "images/albums/2026-testovaya-zagruzka-foto/cover.jpg",
+  "img": "albums/2026-testovaya-zagruzka-foto/cover.jpg",
   "date": "22.12.2026",
   "note": "Тест"
  },
