@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Панель администратора: Русская школа в Аделаиде</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Golos Text',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#333c55;background:#f6f7fb;line-height:1.55;-webkit-font-smoothing:antialiased}
+header{background:#2f4278;color:#fff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.hd{padding:28px 0}
+.hd small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#f0c9cf}
+.hd h1{font-family:'Unbounded',sans-serif;font-weight:500;font-size:clamp(22px,3.4vw,32px);line-height:1.2;margin-top:8px}
+main{padding:30px 0 70px}
+.lead{max-width:720px;font-size:16.5px;color:#3d4a6e;margin-bottom:26px}
+h2{font-family:'Unbounded',sans-serif;font-weight:500;font-size:16px;color:#2f4278;margin:30px 0 14px;line-height:1.3}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.t{background:#fff;border:1px solid #e1e5f0;padding:22px;display:flex;flex-direction:column;gap:10px}
+.t h3{font-family:'Unbounded',sans-serif;font-weight:500;font-size:17px;line-height:1.3;color:#2f4278}
+.t p{font-size:15px;color:#3d4a6e;flex:1}
+.t .l{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.btn{display:inline-block;font:inherit;font-size:13.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:12px 18px;border:1px solid #2f4278;background:#2f4278;color:#fff;text-decoration:none}
+.btn:hover{background:#8f2f3b;border-color:#8f2f3b}
+.btn.s{background:#fff;color:#2f4278}
+.btn.s:hover{background:#2f4278;color:#fff;border-color:#2f4278}
+.soon{border-style:dashed;background:#fbfcfe}
+.soon h3{color:#8a96b5}
+.note{margin-top:34px;padding:18px 22px;background:#eef3fb;border:1px solid #d9deec;font-size:14.5px;color:#3d4a6e;max-width:820px}
+.note b{color:#1b2338}
+code{background:#fff;padding:1px 6px;font-size:.92em}
+a{color:#2f4278}
+</style>
+</head>
+<body>
+<header><div class="wrap hd"><small>Русская школа им. Ломоносова</small><h1>Панель администратора</h1></div></header>
+<main><div class="wrap">
+<p class="lead">Здесь собраны все инструменты для обновления сайта. Каждый готовит файлы на вашем компьютере, а на сайт они попадают после загрузки на GitHub (в каждом инструменте есть пошаговая инструкция).</p>
+
+<h2>Инструменты</h2>
+<div class="grid" id="tools"></div>
+
+<h2>Полезное</h2>
+<div class="grid" id="links"></div>
+
+<div class="note"><b>Эта страница не показывается в меню и скрыта от поисковиков</b>, но по ссылке её может открыть любой. Это безопасно: изменить сайт можно только через вход в аккаунт GitHub, а инструменты сами ничего не публикуют.</div>
+</div></main>
+<script>
+/* Чтобы добавить новый инструмент, допишите строку в этот список. */
+var TOOLS=[
+ {title:'Новый альбом',text:'Фото и видео с праздника или занятий: страница альбома и плитка в разделе «Фото и видео».',href:'novyi-albom.html',doc:'KAK-DOBAVIT-ALBOM.md',view:'photos.html',viewText:'Раздел на сайте'},
+ {title:'Расписание',text:'Загрузить PDF с расписанием или поправить таблицу: обновляются таблица и карточки по группам.',href:'novyi-raspisanie.html',doc:'KAK-OBNOVIT-RASPISANIE.md',view:'schedule.html',viewText:'Страница на сайте'},
+ {title:'Преподаватели',text:'Добавить, изменить или убрать преподавателя: фото, должность, текст, образование, стаж, награды.',href:'novyi-prepodavateli.html',doc:'KAK-OBNOVIT-PREPODAVATELEI.md',view:'team.html',viewText:'Страница на сайте'},
+ {title:'Скоро: новые инструменты',text:'Здесь появятся следующие инструменты (например, отзывы, работы художников).',soon:1}
+];
+var LINKS=[
+ {title:'Репозиторий сайта на GitHub',text:'Сюда загружаются файлы: Add file → Upload files.',href:'https://github.com/russianschooladl/russian-school-adelaide',ext:1,btn:'Открыть GitHub'},
+ {title:'Описание всех страниц и папок',text:'Что где лежит на сайте.',href:'https://github.com/russianschooladl/russian-school-adelaide/blob/main/README.md',ext:1,btn:'Открыть README'}
+];
+var REPO='https://github.com/russianschooladl/russian-school-adelaide/blob/main/';
+function e(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.getElementById('tools').innerHTML=TOOLS.map(function(t){
+  if(t.soon)return '<div class="t soon"><h3>'+e(t.title)+'</h3><p>'+e(t.text)+'</p></div>';
+  return '<div class="t"><h3>'+e(t.title)+'</h3><p>'+e(t.text)+'</p><div class="l"><a class="btn" href="'+e(t.href)+'">Открыть</a>'+
+   (t.doc?'<a class="btn s" href="'+REPO+e(t.doc)+'" target="_blank" rel="noopener">Инструкция</a>':'')+
+   (t.view?'<a class="btn s" href="'+e(t.view)+'">'+e(t.viewText||'Смотреть')+'</a>':'')+'</div></div>';
+}).join('');
+document.getElementById('links').innerHTML=LINKS.map(function(t){
+  return '<div class="t"><h3>'+e(t.title)+'</h3><p>'+e(t.text)+'</p><div class="l"><a class="btn s" href="'+e(t.href)+'"'+(t.ext?' target="_blank" rel="noopener"':'')+'>'+e(t.btn||'Открыть')+'</a></div></div>';
+}).join('');
+</script>
+</body>
+</html>
