@@ -322,7 +322,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     // createElement so they execute, awaiting onload for src scripts to
     // preserve ordering (React before ReactDOM before Babel before text/babel).
     const doc = new DOMParser().parseFromString(template, 'text/html');
-    /*minpreload*/await new Promise(function(r){setTimeout(r,Math.max(0,1900-performance.now()))}); try{window.__ldFinish&&window.__ldFinish();}catch(e){} await new Promise(function(r){setTimeout(r,200)}); document.documentElement.replaceWith(doc.documentElement);
+    /*minpreload*/try{window.__ldFinish&&window.__ldFinish();}catch(e){} await new Promise(function(r){setTimeout(r,120)}); document.documentElement.replaceWith(doc.documentElement);
 
     // Resolve page-frame markers: mint this document's own blob for each
     // framed page — from local text when this is the root, otherwise by
