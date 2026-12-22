@@ -22,6 +22,9 @@
 | `novyi-raspisanie.html` | Служебная форма: PDF с расписанием → проверка и правка таблицы → файл `schedule.json` (в меню не показывается) |
 | `schedule.json` | Данные расписания, из них собирается страница `schedule.html` (см. `KAK-OBNOVIT-RASPISANIE.md`) |
 | `KAK-OBNOVIT-RASPISANIE.md` | Инструкция: как обновить расписание |
+| `novyi-prepodavateli.html` | Служебная форма: добавить, изменить или убрать преподавателя → `team.json` и фото (в меню не показывается) |
+| `team.json` | Данные страницы «Наша команда» (`team.html`), фото в `images/team/` (см. `KAK-OBNOVIT-PREPODAVATELEI.md`) |
+| `KAK-OBNOVIT-PREPODAVATELEI.md` | Инструкция: как обновить преподавателей |
 | `gallery.html` | Работы наших художников |
 | `404.html` | Страница «Страница не найдена» (открывается при неверном адресе) |
 

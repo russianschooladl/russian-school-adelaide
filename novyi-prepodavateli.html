@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Преподаватели: инструмент для сайта Русской школы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Golos Text',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#333c55;background:#f6f7fb;line-height:1.55;-webkit-font-smoothing:antialiased}
+header{background:#2f4278;color:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.hd{padding:26px 0}
+.hd small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#f0c9cf}
+.hd h1{font-family:'Unbounded',sans-serif;font-weight:500;font-size:clamp(22px,3.4vw,32px);line-height:1.2;margin-top:8px}
+main{padding:28px 0 70px}
+.card{background:#fff;border:1px solid #e1e5f0;padding:clamp(18px,3vw,28px);margin-bottom:20px}
+h2{font-family:'Unbounded',sans-serif;font-weight:500;font-size:18px;color:#2f4278;margin-bottom:14px;line-height:1.3}
+label{display:block;font-weight:600;font-size:14.5px;color:#1b2338;margin:14px 0 5px}
+.hint{font-weight:400;font-size:13px;color:#5f6d8f;margin-top:4px}
+input[type=text],textarea{width:100%;font:inherit;font-size:15.5px;padding:10px 12px;border:1px solid #c9d0e2;background:#fff;color:#1b2338;border-radius:0}
+input[type=text]:focus,textarea:focus{outline:2px solid #2f4278;outline-offset:-1px}
+textarea{min-height:90px;resize:vertical}
+.btn{display:inline-block;font:inherit;font-size:14px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:13px 22px;border:1px solid #2f4278;background:#2f4278;color:#fff;cursor:pointer;text-decoration:none}
+.btn:hover{background:#8f2f3b;border-color:#8f2f3b}
+.btn.s{background:#fff;color:#2f4278}
+.btn.s:hover{background:#2f4278;color:#fff;border-color:#2f4278}
+.btn.sm{padding:8px 12px;font-size:12.5px}
+.btn.d:hover{background:#8f2f3b;color:#fff;border-color:#8f2f3b}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#status{margin-top:10px;font-size:14.5px;color:#3d4a6e}
+.err{color:#8f2f3b;font-weight:600}
+ol.steps{margin:0 0 0 22px}ol.steps li{margin:8px 0}ol.steps b{color:#1b2338}
+code{background:#eef3fb;padding:1px 6px;font-size:.92em}
+.small{font-size:14px;color:#5f6d8f}
+a{color:#2f4278}
+.pp{border:1px solid #d9deec;background:#fff;margin-bottom:16px}
+.pp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:12px 16px;background:#f6f8fc}
+.pp>summary::-webkit-details-marker{display:none}
+.pp>summary img,.pp>summary .ph0{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 14%;background:#e9eff9;flex:none}
+.pp>summary b{font-size:16px;color:#2f4278}
+.pp>summary span{font-size:13.5px;color:#5f6d8f;display:block}
+.pp>div.b{padding:6px 18px 18px}
+.top{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.phrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.phrow img,.phrow .ph0{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 14%;background:#e9eff9}
+.lst{border:1px solid #e1e5f0;background:#fbfcfe;padding:10px 12px;margin-top:10px}
+.lst textarea{min-height:76px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+/* предпросмотр: стили страницы */
+#prev .tm{display:grid;grid-template-columns:minmax(176px,220px) 1fr;gap:clamp(24px,4vw,72px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid #d9deec}
+#prev .tm:first-child{border-top:0}
+#prev .tm-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:20px}
+#prev .tm-lists ul{list-style:none;margin:10px 0 0;padding:0}
+#prev .tm-lists li{padding:9px 0 9px 16px;border-top:1px solid #e6e9f2;font-size:15.5px;line-height:1.5;color:#3d4a6e;position:relative}
+#prev .tm-lists li:before{content:"";position:absolute;left:0;top:18px;width:6px;height:6px;border-radius:50%;background:#4663a8}
+#prev .tm-chip{display:inline-block;padding:10px 16px;border:1px solid #d9deec;background:#fff;font-size:14.5px;font-weight:500;color:#2f4278;margin:0 8px 8px 0;text-decoration:none}
+#prev .tm-btn{display:inline-flex;gap:10px;margin-top:24px;padding:14px 22px;background:#2f4278;color:#fff;font-size:15px;font-weight:600;text-decoration:none}
+@media(max-width:700px){#prev .tm{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd"><small>Русская школа им. Ломоносова</small><h1>Преподаватели: добавить, изменить, убрать</h1></div></header>
+<main><div class="wrap">
+
+<div class="card">
+<h2>Как это работает</h2>
+<p style="margin-bottom:12px"><b>Эта форма сама ничего не загружает на сайт.</b> Она готовит файл <code>team.json</code> (и новые фото), а вы кладёте их на GitHub, после чего страница «Наша команда» обновляется сама.</p>
+<ol class="steps">
+<li>Ниже открыт список преподавателей с сайта. Нажмите на фамилию, чтобы изменить имя, должность, фото, текст и списки (образование, стаж, награды).</li>
+<li><b>Новый преподаватель:</b> кнопка «+ Новый преподаватель» внизу списка. <b>Убрать:</b> кнопка «Удалить» в карточке. Порядок меняется стрелками ↑ ↓.</li>
+<li>Фото можно выбрать любое с компьютера: форма сама уменьшит его. Показывается оно кругом, лицо лучше в верхней части кадра.</li>
+<li>Блок «Как будет на сайте» внизу показывает результат сразу.</li>
+<li>Нажмите <b>«Скачать архив»</b>. Если фото не менялись, можно скачать только <code>team.json</code>.</li>
+<li>Распакуйте архив (правая кнопка → «Извлечь всё»). Получится файл <code>team.json</code> и (если были новые фото) папка <code>images</code>.</li>
+<li>Откройте <a href="https://github.com/russianschooladl/russian-school-adelaide" target="_blank" rel="noopener">репозиторий сайта на GitHub</a>, нажмите <b>Add file → Upload files</b> и перетащите <b>папку <code>images</code> целиком</b> и файл <code>team.json</code> (он заменит старый). Папку не открывайте и содержимое отдельно не тащите. Проверка: у фото в списке на странице загрузки должен быть путь вида <code>images/team/…jpg</code>. Нажмите <b>Commit changes</b>.</li>
+<li>Через 1–2 минуты обновите страницу «Наша команда» (Ctrl+F5).</li>
+</ol>
+<p class="small" style="margin-top:10px">Когда убираете преподавателя, его фото остаётся лежать в <code>images/team</code> на GitHub, на сайте его не видно. При желании файл можно удалить вручную (откройте файл на GitHub → «…» → Delete file).</p>
+</div>
+
+<div class="card">
+<h2>Преподаватели</h2>
+<div id="status">Загружаю список с сайта…</div>
+<div id="list" style="margin-top:14px"></div>
+<div class="dl"><button class="btn s" type="button" id="addP">+ Новый преподаватель</button></div>
+</div>
+
+<div class="card">
+<h2>Как будет на сайте</h2>
+<div id="prev"></div>
+</div>
+
+<div class="card">
+<h2>Файлы для сайта</h2>
+<div class="dl"><button class="btn" type="button" id="zip">Скачать архив</button><button class="btn s" type="button" id="onlyjson">Скачать только team.json</button><button class="btn s" type="button" id="copy">Скопировать текст</button></div>
+<p class="small" id="info"></p>
+</div>
+
+</div></main>
+<script>
+function tmEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function tmRender(D){
+  var P=(D&&D.people)||[],chips='',body='';
+  var LBL='font-size:12.5px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#8f2f3b';
+  var PS='font-size:17px; line-height:1.65; margin:0 0 14px; color:#3d4a6e; text-wrap:pretty';
+  P.forEach(function(p){
+    var id='t-'+tmEsc(p.id);
+    chips+='<a class="tm-chip" href="#'+id+'">'+tmEsc(p.name)+'</a>';
+    body+='<div class="tm" id="'+id+'"><div style="min-width:0">\n';
+    if(p.photo)body+='<img src="'+tmEsc(p.photo)+'" alt="'+tmEsc(p.name)+'" style="width:176px; max-width:100%; aspect-ratio:1/1; border-radius:50%; object-fit:cover; object-position:50% 14%; display:block; background:#e9eff9">\n';
+    else body+='<div aria-hidden="true" style="width:176px; max-width:100%; aspect-ratio:1/1; border-radius:50%; background:#e9eff9"></div>\n';
+    body+='<h2 style="font-family:\'Unbounded\',sans-serif; font-weight:500; font-size:clamp(20px,1.9vw,26px); line-height:1.2; letter-spacing:-0.01em; margin:20px 0 0; color:#2f4278; text-wrap:balance">'+tmEsc(p.name)+'</h2>';
+    if(p.role)body+='<div style="font-size:15px; line-height:1.45; color:#5f6d8f; margin-top:10px">'+tmEsc(p.role)+'</div>';
+    body+='</div>\n<div style="min-width:0">';
+    (p.text||[]).forEach(function(t){body+='<p style="'+PS+'">'+tmEsc(t)+'</p>';});
+    var L=(p.lists||[]).filter(function(l){return (l.items||[]).length;});
+    if(L.length){
+      body+='<div class="tm-lists">';
+      L.forEach(function(l){body+='<div style="min-width:0"><div style="'+LBL+'">'+tmEsc(l.title)+'</div><ul>'+l.items.map(function(i){return '<li>'+tmEsc(i)+'</li>';}).join('')+'</ul></div>';});
+      body+='</div>';
+    }
+    if(p.link&&p.link.href)body+='<a class="tm-btn" href="'+tmEsc(p.link.href)+'">'+tmEsc(p.link.text||p.link.href)+' <span aria-hidden="true">→</span></a>';
+    body+='</div></div>';
+  });
+  return {chips:chips,people:body};
+}
+
+(function(){
+var $=function(id){return document.getElementById(id)};
+var T={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+function tr(s){return s.toLowerCase().split('').map(function(c){return T.hasOwnProperty(c)?T[c]:c}).join('')}
+var BASE='https://russianschooladl.github.io/russian-school-adelaide/';
+var D={people:[]},open={};
+function st(m,e){var s=$('status');s.textContent=m;s.className=e?'err':''}
+function uid(name){
+  var w=tr(name).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'new';
+  var ids={};D.people.forEach(function(p){ids[p.id]=1});
+  var id=w,k=2;while(ids[id])id=w+'-'+(k++);return id;
+}
+function src(p){return p.blob||(p.photo?(/^(https?:|blob:|data:)/.test(p.photo)?p.photo:p.photo):'')}
+function ph(p,cls){return src(p)?'<img src="'+tmEsc(src(p))+'" alt="" onerror="this.onerror=null;this.src=\''+BASE+tmEsc(p.photo)+'\'">':'<span class="ph0"></span>'}
+function render(){
+  var L=$('list');L.innerHTML='';
+  D.people.forEach(function(p,i){
+    var d=document.createElement('details');d.className='pp';d.open=!!open[p.id];
+    d.addEventListener('toggle',function(){open[p.id]=d.open});
+    var s=document.createElement('summary');
+    s.innerHTML=ph(p)+'<div><b>'+tmEsc(p.name||'Без имени')+'</b><span>'+tmEsc(p.role||'')+'</span></div>';
+    var top=document.createElement('div');top.className='top';
+    function b(t,fn,cls){var x=document.createElement('button');x.type='button';x.className='btn s sm '+(cls||'');x.textContent=t;x.onclick=function(e){e.preventDefault();e.stopPropagation();fn()};top.appendChild(x)}
+    b('↑',function(){if(i>0){var t=D.people[i-1];D.people[i-1]=p;D.people[i]=t;render()}});
+    b('↓',function(){if(i<D.people.length-1){var t=D.people[i+1];D.people[i+1]=p;D.people[i]=t;render()}});
+    b('Удалить',function(){if(confirm('Убрать со страницы: '+(p.name||'без имени')+'?')){D.people.splice(i,1);render()}},'d');
+    s.appendChild(top);d.appendChild(s);
+    var body=document.createElement('div');body.className='b';
+    body.innerHTML='<div class="phrow"><div id="pi'+i+'">'+ph(p)+'</div><div><button class="btn s sm" type="button" data-a="pick">Выбрать фото</button> <button class="btn s sm" type="button" data-a="nopic">Убрать фото</button><div class="hint">Лицо лучше в верхней части кадра.</div></div><input type="file" accept="image/*" hidden></div>'
+    +'<div class="cols"><div><label>Имя и фамилия</label><input type="text" data-f="name"></div><div><label>Должность</label><input type="text" data-f="role"></div></div>'
+    +'<label>О преподавателе <span class="hint" style="display:inline">(абзацы разделяйте пустой строкой; можно оставить пустым)</span></label><textarea data-f="text"></textarea>'
+    +'<div data-lists></div><div class="dl"><button class="btn s sm" type="button" data-a="addl">+ Список (образование, стаж, награды…)</button></div>'
+    +'<details style="margin-top:6px"><summary style="cursor:pointer;color:#2f4278;font-weight:600">Кнопка со ссылкой (необязательно)</summary><div class="cols"><div><label>Текст кнопки</label><input type="text" data-f="ltext"></div><div><label>Ссылка</label><input type="text" data-f="lhref" placeholder="gallery.html"></div></div></details>';
+    d.appendChild(body);L.appendChild(d);
+    function q(x){return body.querySelector(x)}
+    q('[data-f=name]').value=p.name||'';q('[data-f=role]').value=p.role||'';
+    q('[data-f=text]').value=(p.text||[]).join('\n\n');
+    q('[data-f=ltext]').value=(p.link&&p.link.text)||'';q('[data-f=lhref]').value=(p.link&&p.link.href)||'';
+    q('[data-f=name]').oninput=function(){p.name=this.value;s.querySelector('b').textContent=p.name||'Без имени';upd()};
+    q('[data-f=role]').oninput=function(){p.role=this.value;s.querySelector('span').textContent=p.role;upd()};
+    q('[data-f=text]').oninput=function(){p.text=this.value.split(/\n\s*\n/).map(function(x){return x.replace(/\s*\n\s*/g,' ').trim()}).filter(Boolean);upd()};
+    function lk(){var t=q('[data-f=ltext]').value.trim(),h=q('[data-f=lhref]').value.trim();p.link=h?{text:t||h,href:h}:null;upd()}
+    q('[data-f=ltext]').oninput=lk;q('[data-f=lhref]').oninput=lk;
+    var lw=q('[data-lists]');
+    (p.lists||[]).forEach(function(l,li){
+      var w=document.createElement('div');w.className='lst';
+      w.innerHTML='<label style="margin-top:0">Заголовок списка</label><input type="text" data-t><label>Пункты (каждый с новой строки)</label><textarea data-i></textarea><div class="dl" style="margin-bottom:0"><button class="btn s sm d" type="button">Удалить список</button></div>';
+      w.querySelector('[data-t]').value=l.title||'';w.querySelector('[data-i]').value=(l.items||[]).join('\n');
+      w.querySelector('[data-t]').oninput=function(){l.title=this.value;upd()};
+      w.querySelector('[data-i]').oninput=function(){l.items=this.value.split('\n').map(function(x){return x.trim()}).filter(Boolean);upd()};
+      w.querySelector('button').onclick=function(){p.lists.splice(li,1);render()};
+      lw.appendChild(w);
+    });
+    q('[data-a=addl]').onclick=function(){p.lists=p.lists||[];p.lists.push({title:p.lists.length?'Педагогический стаж':'Образование',items:[]});open[p.id]=1;render()};
+    var fi=q('input[type=file]');
+    q('[data-a=pick]').onclick=function(){fi.click()};
+    q('[data-a=nopic]').onclick=function(){p.photo='';p.blob=null;p.data=null;render()};
+    fi.onchange=function(){
+      var f=this.files[0];if(!f)return;
+      loadBmp(f).then(function(bmp){return scaled(bmp,640,.82)}).then(function(u8){
+        p.data=u8;p.blob=URL.createObjectURL(new Blob([u8],{type:'image/jpeg'}));
+        p.photo='images/team/p-'+Date.now().toString(36)+'.jpg';render();
+      }).catch(function(){st('Не удалось прочитать это фото. Попробуйте другое (jpg или png).',1)});
+    };
+  });
+  upd();
+}
+function loadBmp(f){
+  if(window.createImageBitmap)return createImageBitmap(f,{imageOrientation:'from-image'}).catch(function(){return viaImg(f)});
+  return viaImg(f);
+}
+function viaImg(f){return new Promise(function(res,rej){var im=new Image();im.onload=function(){res(im)};im.onerror=rej;im.src=URL.createObjectURL(f)})}
+function scaled(bmp,max,q){
+  var w=bmp.width,h=bmp.height,k=Math.min(1,max/Math.max(w,h));
+  var cv=document.createElement('canvas');cv.width=Math.round(w*k);cv.height=Math.round(h*k);
+  var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(bmp,0,0,cv.width,cv.height);
+  return new Promise(function(res){cv.toBlob(function(b){b.arrayBuffer().then(function(ab){res(new Uint8Array(ab))})},'image/jpeg',q)});
+}
+function clean(){
+  return {people:D.people.filter(function(p){return (p.name||'').trim()}).map(function(p){
+    var o={id:p.id,name:p.name.trim(),role:(p.role||'').trim(),photo:p.photo||'',text:p.text||[],lists:(p.lists||[]).filter(function(l){return (l.items||[]).length}).map(function(l){return {title:(l.title||'').trim(),items:l.items}})};
+    if(p.link&&p.link.href)o.link={text:p.link.text,href:p.link.href};
+    return o;
+  })};
+}
+function upd(){
+  var C=clean();
+  var pv={people:C.people.map(function(p,i){var src0=D.people.filter(function(x){return x.id===p.id})[0];var q=JSON.parse(JSON.stringify(p));if(src0&&src0.blob)q.photo=src0.blob;return q})};
+  var o=tmRender(pv);$('prev').innerHTML='<div style="margin-bottom:14px">'+o.chips+'</div>'+o.people;
+  var np=D.people.filter(function(p){return p.data}).length;
+  $('info').textContent='Преподавателей на странице: '+C.people.length+(np?'. Новых фото: '+np+' (попадут в архив).':'. Новых фото нет, достаточно файла team.json.');
+}
+function json(){return JSON.stringify(clean(),null,1)}
+function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},800)}
+// ZIP без сжатия
+var CT=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){var c=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c=CT[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZip(entries){
+  var enc=new TextEncoder(),parts=[],central=[],off=0,d=new Date();
+  var dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  entries.forEach(function(e){
+    var nm=enc.encode(e.name),crc=crc32(e.data),sz=e.data.length;
+    var h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
+    h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);
+    h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(h.buffer,nm,e.data);
+    var c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);
+    c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);
+    c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    central.push(c.buffer,nm);off+=30+nm.length+sz;
+  });
+  var cs=0;central.forEach(function(p){cs+=p.byteLength||p.length});
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
+  return new Blob(parts.concat(central,[end.buffer]),{type:'application/zip'});
+}
+$('zip').onclick=function(){
+  var C=clean(),used={};C.people.forEach(function(p){used[p.photo]=1});
+  var en=[];D.people.forEach(function(p){if(p.data&&used[p.photo])en.push({name:p.photo,data:p.data})});
+  en.push({name:'team.json',data:new TextEncoder().encode(json())});
+  dl(makeZip(en),'novyi-prepodavateli.zip');
+};
+$('onlyjson').onclick=function(){dl(new Blob([json()],{type:'application/json'}),'team.json')};
+$('copy').onclick=function(){var t=json();if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){st('Текст скопирован.')},function(){});else{var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();st('Текст скопирован.')}};
+$('addP').onclick=function(){var id=uid('new-'+(D.people.length+1));var p={id:id,name:'Новый преподаватель',role:'',photo:'',text:[],lists:[]};D.people.push(p);open[id]=1;render();$('list').lastChild.scrollIntoView({behavior:'smooth',block:'center'})};
+// переименование: id делаем из имени при первом сохранении нового
+function fixIds(){D.people.forEach(function(p){if(/^new(-|$)/.test(p.id)&&p.name&&p.name!=='Новый преподаватель'){var oo=open[p.id];delete open[p.id];p.id=uid(p.name);if(oo)open[p.id]=1}})}
+var _clean=clean;clean=function(){fixIds();return _clean()};
+function getJSON(urls){var i=0;function next(){if(i>=urls.length)return Promise.reject();var u=urls[i++];return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(next)}return next()}
+getJSON(['team.json',BASE+'team.json']).then(function(j){D=j;st('Загружен текущий список с сайта: '+D.people.length+' чел.');render()}).catch(function(){D={people:[{"id": "romanova", "name": "Марина Романова", "role": "Директор школы, преподаватель русского языка / литературы, SACE координатор", "photo": "images/team/romanova.jpg", "text": ["Изучая русский язык, в младших группах дети учатся правильно читать и писать, знакомятся с основами грамматики и несложными орфографическими правилами, расширяют словарный запас.", "Для ребят постарше важно не только знать, но и уметь применять орфографические и грамматические правила на практике. Они учатся писать диктанты, изложения, составлять собственные тексты и правильно строить предложения. Естественно, чем старше дети, тем сложнее становятся задания и выше требования к уровню владения языком.", "Постепенно ученики осваивают более сложные грамматические конструкции, учатся анализировать предложения, работать с текстами, находить и исправлять ошибки, совершенствовать навыки грамотного письма.", "В старших группах особое внимание уделяется правильному построению предложений и композиции сочинений, развитию письменной речи, работе над орфографическими, грамматическими и речевыми ошибками, а также подготовке к успешной сдаче экзаменов SACE.", "Шаг за шагом ученики приобретают прочные знания и совершенствуют навыки грамотного письма, необходимые для дальнейшего обучения."], "lists": [{"title": "Образование", "items": ["Карельский Государственный Педагогический институт, Россия", "Петрозаводское музыкальное училище, Россия", "The teacher accreditation course 2008 г, Adelaide SA.", "The Course for SACE coordinators 2011 г, Adelaide SA.", "Certificate of Achievement (Ethnic Schools Primary Teacher of Year Award 2011) ESASA"]}, {"title": "Педагогический стаж более 30 лет, включая", "items": ["Adelaide Russian Ethnic school, 2009–2021 Adelaide, SA.", "Russian School of Adelaide с 01.02.2021 по настоящее время."]}]}, {"id": "galina", "name": "Галина Дзевульская", "role": "Преподаватель математики", "photo": "images/team/galina.jpg", "text": ["Занятия по математике в младших группах проходят в игровой форме, что очень часто вызывает у детей интерес к этому непростому предмету. Ребята постарше знакомятся с математическими терминами, принципами и последовательностями решения примеров и задачек, переходя от простого материала к более сложному. Задания ученикам подбираются индивидуально, в соответствии со знаниями и возможностями каждого ребенка. Мы стараемся идти параллельно с программами по математике в основных австралийских школах. Увлекаясь математикой, ребята развивают свою память, внимание, а также воспитывают настойчивость и упорство в достижении цели."], "lists": [{"title": "Образование", "items": ["Киевский национальный университет строительства и архитектуры, Украина.", "Certificate IV in Accounting TAFE, Adelaide, SA", "The teacher accreditation course (ESASA) 2021 г, Adelaide SA"]}, {"title": "Педагогический стаж более 20 лет, включая", "items": ["Национальный технический университет Украины 1981–1991;", "Adelaide Russian Ethnic school, 2010–2021, Adelaide, SA.", "Russian School of Adelaide с 01.02.2021 по настоящее время"]}]}, {"id": "maria", "name": "Мария Кондратенко", "role": "Преподаватель чтения, письма, окружающего мира", "photo": "images/team/maria.jpg", "text": ["На уроках чтения дети знакомятся с понятиями слог, звук, как появляется слово, а затем предложение, рассказ. Так постепенно начинающие читатели осваивают навыки чтения. Ребята в игровой форме начинают составлять небольшие рассказы, учатся пересказу текста. Параллельно с азами чтения мы знакомимся с элементами прописных букв.", "Познание мира вокруг себя также очень важно для развивающегося малыша. Дети учатся сопереживать, уважительно относиться к окружающим людям, природе. Мы вместе выясняем как оценивать свои и чужие поступки, находить общий язык с окружающими. На уроках мы общаемся с детьми на интересующие их темы, задаем много вопросов, что помогает детям развивать фантазию и креативность."], "lists": [{"title": "Образование", "items": ["Институт экономики, управления и права, г Казань, Россия по специальности «Психолог. Преподаватель психологии».", "The teacher accreditation course (ESASA) 2021 г, Adelaide SA"]}, {"title": "Педагогический стаж", "items": ["Adelaide Russian Ethnic school, 2010–2021 Adelaide, SA.", "Russian School of Adelaide с 01.02.2021 по настоящее время."]}]}, {"id": "alla", "name": "Алла Григорьевна Толмачева", "role": "Преподаватель Художественного творчества", "photo": "images/team/alla.jpg", "text": ["За время обучения ребята овладевают начальными знаниями в изобразительном творчестве, знакомятся с основными законами композиции, а также пробуют себя в разной художественной технике. Раскрепощается и обогащается фантазия ребенка, развивается художественный вкус, пространственное мышление и память, чувство гармонии и цвета. Дети учатся мыслить нестандартно, выражать себя в работах как личность, передавая свое мироощущение."], "lists": [{"title": "Образование", "items": ["Одесское государственное училище г Одесса, Украина.", "ГХП академия имени А.Л. Штиглица (Мухинское училище) г. Санкт-Петербург, Россия."]}, {"title": "Педагогический стаж", "items": ["Арт-Студия «Текстильный дизайн» 1992–2012 г, Санкт-Петербург, Россия.", "Adelaide Russian Ethnic school, 2013–2021 Adelaide, SA.", "Арт-Студия «Прикосновение к творчеству», 2013 г — по настоящее время. Adelaide, SA.", "Russian School of Adelaide с 01.02.2021 по настоящее время."]}, {"title": "Награды", "items": ["Лауреат Премии мэра «За гуманизацию образования в Санкт-Петербурге» 1996 г.", "Медаль «Союз Труда и Искусства» Союза Художников г Санкт-Петербурга, 2001 г.", "Знак «Почетный работник образования Российской Федерации» 2005 г.", "Трижды Лауреат премии «Учитель года» г. Санкт-Петербург (2005 г, 2009 г, 2012 г)."]}], "link": {"text": "Галерея работ учеников школы", "href": "gallery.html"}}, {"id": "lena", "name": "Елена Галлямова", "role": "Преподаватель младшей группы", "photo": "images/team/lena.jpg", "text": [], "lists": [{"title": "Образование", "items": ["Бишкекский музыкально-педагогический колледж имени Т. Эрматова (учитель начальных классов, с правом работы в дошкольных учреждениях).", "Кыргызский государственный университет имени И. Арабаева (учитель начальных классов, с правом работы в дошкольных учреждениях)."]}, {"title": "Работала", "items": ["Бишкекское хореографическое училище имени Ч. Базарбаева (учитель начальных классов).", "Центр детского развития «Чудо-Чадо».", "2005–2008 г. Adelaide Russian Ethnic School, учитель начальных классов.", "С 2025 г. по настоящее время Russian school of Adelaide."]}]}, {"id": "luda", "name": "Люда", "role": "", "photo": "", "text": [], "lists": []}, {"id": "daniella", "name": "Даниэлла Хоменко", "role": "Преподаватель младшей группы", "photo": "images/team/daniella.jpg", "text": ["Именно в первые годы жизни закладываются основы личности, уверенности в себе и любви к обучению. В тёплой, заботливой и безопасной среде, которая создается преподавателем, каждый ребёнок чувствует себя любимым, услышанным и важным. С помощью развивающихся игр, музыки, рассказов, сказок и творчества на занятиях поддерживается интерес малышей к окружающему миру.", "Дети познают новое, знакомятся с буквами, цифрами, учатся дружить. Занятия с малышами включают в себя специальные упражнения на развитие речи, памяти, внимания, мышления.", "На уроке рукоделия дети занимаются лепкой, рисованием, аппликацией. Малыши вначале с помощью учителя, а потом самостоятельно создают какую-либо поделку, что способствует развитию его воображения и мелкой моторики."], "lists": []}, {"id": "murphy", "name": "Галина Мерфи", "role": "Координатор по программам", "photo": "images/team/murphy.jpg", "text": [], "lists": [{"title": "Образование", "items": ["ГУП технологий и дизайна, г. Санкт-Петербург, Россия.", "The teacher accreditation course (ESASA) 2017 г, Adelaide SA."]}, {"title": "Педагогический стаж", "items": ["РГ Педагогический Университет им Герцена, г Санкт-Петербург, Россия. Кафедра дизайна 1993–1996;", "Adelaide Russian Ethnic school, 2015–2021 Adelaide, SA.", "Russian School of Adelaide с 01.02.2021 по настоящее время."]}]}]};st('Показан список на момент создания формы (с сайта не загрузился).');render()});
+})();
+</script>
+</body>
+</html>
