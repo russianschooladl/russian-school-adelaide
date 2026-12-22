@@ -1,12 +1,5 @@
 [
  {
-  "page": "album.html?id=2026-testovaya-zagruzka-foto",
-  "title": "Тестовая загрузка фото",
-  "img": "albums/2026-testovaya-zagruzka-foto/cover.jpg",
-  "date": "22.12.2026",
-  "note": "Тест"
- },
- {
   "page": "album-2026-novogodniy-prazdnik.html",
   "title": "Новогодний праздник",
   "img": "https://i.ytimg.com/vi/vRNEkRaJKik/mqdefault.jpg",
