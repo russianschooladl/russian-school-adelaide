@@ -63,7 +63,7 @@ a{color:#2f4278}
 <li><b>Заполните форму ниже</b> и выберите фото (или вставьте ссылку на видео из YouTube).</li>
 <li>Нажмите <b>«Подготовить файлы»</b>. Фото автоматически уменьшатся, чтобы сайт быстро открывался. Скачайте архив (или несколько).</li>
 <li><b>Распакуйте архив</b> на компьютере.</li>
-<li>Откройте <a href="https://github.com/russianschooladl/russian-school-adelaide" target="_blank" rel="noopener">репозиторий сайта на GitHub</a>, войдите в аккаунт, нажмите <b>Add file → Upload files</b> и перетащите туда <b>папку <code>albums</code> целиком</b> и файл <code>albums.json</code>.</li>
+<li>Откройте <a href="https://github.com/russianschooladl/russian-school-adelaide" target="_blank" rel="noopener">репозиторий сайта на GitHub</a>, войдите в аккаунт, нажмите <b>Add file → Upload files</b> и перетащите туда папки <code>images</code> и <code>data</code> целиком и файл <code>albums.json</code>.</li>
 <li>Внизу нажмите зелёную кнопку <b>Commit changes</b>. Через 1–2 минуты альбом появится на сайте, в разделе «Фото и видео» и на главной (в шести последних).</li>
 </ol>
 </div>
@@ -112,10 +112,9 @@ a{color:#2f4278}
 <h2 style="margin-top:22px">Готово. Что дальше</h2>
 <div class="dl" id="dl"></div>
 <ol class="steps">
-<li><b>Скачайте</b> все части выше и <b>распакуйте</b> их (на Windows: правая кнопка → «Извлечь всё»). После распаковки у вас будут папка <code>albums</code> и файл <code>albums.json</code>.</li>
+<li><b>Скачайте</b> все части выше и <b>распакуйте</b> их (на Windows: правая кнопка → «Извлечь всё»). Содержимое всех частей нужно загрузить на GitHub.</li>
 <li>Откройте <a href="https://github.com/russianschooladl/russian-school-adelaide" target="_blank" rel="noopener">GitHub репозитория</a>, нажмите <b>Add file → Upload files</b>.</li>
-<li>Перетащите в окно <b>саму папку <code>albums</code></b> и <b>файл <code>albums.json</code></b>. Не открывайте папку и не тащите то, что лежит внутри: должна переехать именно папка целиком. Если частей несколько, загрузите их по очереди, часть с <code>albums.json</code> последней.</li>
-<li><b>Проверка:</b> в списке на странице загрузки у фото должен быть путь вида <code>albums/имя-папки/01.jpg</code>. Если вы видите просто <code>01.jpg</code>, папка потерялась: уберите файлы из списка и перетащите папку <code>albums</code> заново.</li>
+<li>Перетащите в окно <b>папки <code>images</code> и <code>data</code> целиком</b> и файл <code>albums.json</code>. Не открывайте папки и не тащите то, что лежит внутри. Проверка: у фото в списке на странице загрузки должен быть путь вида <code>images/albums/имя-папки/01.jpg</code>; если там просто <code>01.jpg</code>, уберите файлы из списка и перетащите папки заново. Если частей несколько, загрузите их по очереди, часть с <code>albums.json</code> последней.</li>
 <li>Дождитесь окончания загрузки и нажмите <b>Commit changes</b>.</li>
 <li>Через 1–2 минуты откройте сайт и обновите страницу (Ctrl+F5). Альбом будет в разделе «Фото и видео» и на главной.</li>
 </ol>
@@ -124,7 +123,7 @@ a{color:#2f4278}
 </div>
 
 <details class="card"><summary>Если что-то пошло не так</summary>
-<p class="small" style="margin-top:10px">Альбом не появился в списке: проверьте, что загрузили файл <code>albums.json</code>. Страница альбома пустая: проверьте, что папка лежит по пути <code>albums/имя-папки/</code> (а не просто в корне репозитория). Старый вид страницы: обновите её через Ctrl+F5. Нужно исправить текст или убрать фото из готового альбома: файл <code>album.json</code> лежит в папке альбома (<code>albums/имя-папки/</code>) на GitHub, его можно открыть и отредактировать там же (значок карандаша). Лишнее фото можно удалить из этой же папки и убрать его имя из <code>album.json</code>.</p>
+<p class="small" style="margin-top:10px">Фото не добавилось в список: проверьте, что загрузили файл <code>albums.json</code>. Старый вид страницы: обновите её через Ctrl+F5. Нужно исправить текст или убрать фото из готового альбома: файл альбома лежит в папке <code>data/albums/</code> на GitHub, его можно открыть и отредактировать там же (значок карандаша). Лишнее фото можно удалить из папки <code>images/albums/имя-папки/</code> и убрать его имя из файла альбома.</p>
 </details>
 
 </div></main>
@@ -242,21 +241,21 @@ $('go').addEventListener('click',function(){
       chain=chain.then(function(){return loadBitmap(f)}).then(function(bmp){
         var n=String(names.length+1);while(n.length<2)n='0'+n;var nm=n+'.jpg';
         return scaled(bmp,1280,0.74).then(function(u8){
-          out.push({name:'albums/'+slug+'/'+nm,data:u8});names.push(nm);
+          out.push({name:'images/albums/'+slug+'/'+nm,data:u8});names.push(nm);
           if(!cover)return scaled(bmp,640,0.78).then(function(c){cover=c});
         });
       }).catch(function(){skipped.push(f.name)}).then(function(){done++;prog(done/Math.max(1,total));status('Обработано фото: '+done+' из '+total)});
     });
     return chain.then(function(){
       if(!names.length&&!vids.length)throw new Error('nophoto');
-      var img=cover?'albums/'+slug+'/cover.jpg':'https://i.ytimg.com/vi/'+vids[0]+'/mqdefault.jpg';
+      var img=cover?'images/albums/'+slug+'/cover.jpg':'https://i.ytimg.com/vi/'+vids[0]+'/mqdefault.jpg';
       var entry={page:me,title:title,img:img};if(date)entry.date=date;if(note)entry.note=note;
       var data={title:title};if(date)data.date=date;if(text.length)data.text=text;if(vids.length)data.videos=vids;if(names.length)data.photos=names;
       list.unshift(entry);
       var enc=new TextEncoder();
       var last=[];
-      if(cover)last.push({name:'albums/'+slug+'/cover.jpg',data:cover});
-      last.push({name:'albums/'+slug+'/album.json',data:enc.encode(JSON.stringify(data,null,1))});
+      if(cover)last.push({name:'images/albums/'+slug+'/cover.jpg',data:cover});
+      last.push({name:'data/albums/'+slug+'.json',data:enc.encode(JSON.stringify(data,null,1))});
       last.push({name:'albums.json',data:enc.encode(JSON.stringify(list,null,1))});
       var CH=80,parts=[];
       for(var i=0;i<out.length;i+=CH)parts.push(out.slice(i,i+CH));
