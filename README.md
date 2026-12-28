@@ -13,7 +13,6 @@
 | `team.html` | Наша команда |
 | `schedule.html` | Расписание на 2027 год |
 | `payment.html` | Оплата |
-| `results.html` | Результаты экзаменов по SACE |
 | `contact.html` | Контакты |
 | `reviews.html` | Отзывы |
 | `photos.html` | Фото и видео: общая плитка альбомов (собирается из `albums.json`) |
