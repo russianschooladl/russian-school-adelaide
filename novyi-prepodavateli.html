@@ -107,7 +107,7 @@ function tmEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){ret
 function tmRender(D){
   var P=(D&&D.people)||[],chips='',body='';
   var LBL='font-size:12.5px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#8f2f3b';
-  var PS='font-size:17px; line-height:1.65; margin:0 0 14px; color:#3d4a6e; text-wrap:pretty';
+  var PS='font-size:16.5px; line-height:1.65; margin:0 0 14px; color:#3d4a6e; text-wrap:pretty';
   P.forEach(function(p){
     var id='t-'+tmEsc(p.id);
     chips+='<a class="tm-chip" href="#'+id+'">'+tmEsc(p.name)+'</a>';
